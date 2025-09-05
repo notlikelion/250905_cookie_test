@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cookie 테스트</title>
+  </head>
+  <body>
+    <h1>Cookie 테스트</h1>
+    <button onclick="setSimpleCookie()">일반 쿠키 설정</button>
+    <button onclick="setSimpleCookie2()">일반 쿠키 설정 (크레덴셜 없이)</button>
+    <button onclick="setSecureCookie()">보안 쿠키 설정</button>
+    <button onclick="getCookie()">쿠키 확인 (보안 쿠키)</button>
+    <button onclick="getCookie2()">쿠키 확인 (일반 쿠키)</button>
+    <pre id="result"></pre>
+
+    <script>
+      const serverUrl = "http://localhost:8080/api";
+
+      function setSimpleCookie() {
+        fetch(`${serverUrl}/set-cookie`, { credentials: "include" })
+          .then((res) => res.text())
+          .then((txt) => (document.querySelector("#result").textContent = txt));
+      }
+
+      function setSimpleCookie2() {
+        fetch(`${serverUrl}/set-cookie`)
+          .then((res) => res.text())
+          .then((txt) => (document.querySelector("#result").textContent = txt));
+      }
+
+      function setSecureCookie() {
+        fetch(`${serverUrl}/set-secure-cookie`, { credentials: "include" })
+          .then((res) => res.text())
+          .then((txt) => (document.querySelector("#result").textContent = txt));
+      }
+
+      function getCookie() {
+        fetch(`${serverUrl}/get-cookie`, { credentials: "include" })
+          .then((res) => res.text())
+          .then((txt) => (document.querySelector("#result").textContent = txt));
+      }
+
+      function getCookie2() {
+        fetch(`${serverUrl}/get-cookie2`, { credentials: "include" })
+          .then((res) => res.text())
+          .then((txt) => (document.querySelector("#result").textContent = txt));
+      }
+    </script>
+  </body>
+</html>
